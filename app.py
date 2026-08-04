@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
@@ -6,7 +7,9 @@ from sklearn.metrics import silhouette_score
 from sklearn.decomposition import PCA
 from scipy.cluster.hierarchy import dendrogram, linkage
 
-df = pd.read_csv("data/Mall_Customers.csv")
+os.makedirs("plots", exist_ok=True)
+
+df = pd.read_csv("Mall_Customers.csv")
 print(df.head())
 
 X = df[["Annual Income (k$)", "Spending Score (1-100)"]]
@@ -65,5 +68,5 @@ plt.close()
 print("\nCluster Profiles (KMeans):")
 print(df.groupby("KMeans_Cluster")[["Age", "Annual Income (k$)", "Spending Score (1-100)"]].mean())
 
-df.to_csv("data/Mall_Customers_clustered.csv", index=False)
+df.to_csv("Mall_Customers_clustered.csv", index=False)
 print("\nDone.")
